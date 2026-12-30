@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GamePay Recon 海外游戏聚合支付与对账平台">
+  <title>GamePay Recon · 海外支付与对账平台</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/dashboard" aria-label="GamePay Recon 首页">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M7 7h11a7 7 0 0 1 0 14h-4v5H7V7Zm7 6v3h4a1.5 1.5 0 0 0 0-3h-4Z" fill="currentColor"/>
+            <path d="M22 20h5v5h-5z" fill="#f6b84a"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>GamePay</strong>
+          <small>RECON PLATFORM</small>
+        </span>
+      </a>
+
+      <div class="nav-caption">工作台</div>
+      <nav class="nav-list" aria-label="主导航">
+        <a class="nav-item" href="#/dashboard" data-route="dashboard"><span class="nav-icon" data-icon="dashboard"></span><span>业务总览</span></a>
+        <a class="nav-item" href="#/orders" data-route="orders"><span class="nav-icon" data-icon="orders"></span><span>充值订单</span><span class="nav-count" id="nav-order-count">0</span></a>
+        <a class="nav-item" href="#/channels" data-route="channels"><span class="nav-icon" data-icon="channels"></span><span>支付通道</span></a>
+      </nav>
+
+      <div class="nav-caption">资金与对账</div>
+      <nav class="nav-list" aria-label="资金导航">
+        <a class="nav-item" href="#/settlements" data-route="settlements"><span class="nav-icon" data-icon="settlements"></span><span>清分结算</span></a>
+        <a class="nav-item" href="#/reconciliation" data-route="reconciliation"><span class="nav-icon" data-icon="reconcile"></span><span>对账中心</span></a>
+        <a class="nav-item" href="#/differences" data-route="differences"><span class="nav-icon" data-icon="ticket"></span><span>差异工单</span><span class="nav-count nav-count-alert" id="nav-diff-count">0</span></a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-card">
+        <div class="sidebar-card-head"><span class="pulse-dot"></span><span>应届生学习项目</span></div>
+        <p>海外游戏聚合支付与对账平台</p>
+        <div class="sidebar-card-meta"><span>Spring Boot 3.5</span><span>MySQL 8.4</span></div>
+      </div>
+      <button class="sidebar-reset" id="reset-demo-btn" type="button"><span data-icon="refresh"></span>重置演示数据</button>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="打开导航"><span data-icon="menu"></span></button>
+          <div class="page-heading">
+            <span class="page-kicker" id="page-kicker">工作台</span>
+            <h1 id="page-title">业务总览</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <label class="global-search" for="global-search-input">
+            <span data-icon="search"></span>
+            <input id="global-search-input" type="search" placeholder="搜索订单号 / 业务订单号" autocomplete="off">
+            <kbd>Enter</kbd>
+          </label>
+          <button class="mode-chip" id="mode-chip" type="button" title="点击重新检测后端连接"><span class="status-dot"></span><span id="mode-label">检测中</span></button>
+          <button class="icon-btn bell-btn" id="notification-btn" type="button" aria-label="查看待处理提醒"><span data-icon="bell"></span><span class="bell-badge" id="bell-badge">0</span></button>
+          <div class="profile"><span class="avatar">PG</span><div><strong>支付研发</strong><small>学习工作台</small></div></div>
+        </div>
+      </header>
+
+      <main class="page-content" id="page-content" tabindex="-1"></main>
+      <footer class="app-footer"><span>GamePay Recon · 海外游戏聚合支付与对账平台</span><span>仅使用模拟数据，不处理真实资金</span></footer>
+    </div>
+  </div>
+
+  <div id="drawer-root"></div>
+  <div id="modal-root"></div>
+  <div class="toast-stack" id="toast-root" aria-live="polite"></div>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
